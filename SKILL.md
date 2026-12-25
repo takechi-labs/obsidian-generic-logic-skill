@@ -2,7 +2,7 @@
 name: obsidian-cli-generic-logic-skill
 description: "文脈: Obsidian。種類: 一般的な業務知識。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.2.0"
+  skill-version: "0.3.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -18,7 +18,7 @@ metadata:
 | 本文の書き込み | Obsidian の CLI でファイルを作る・本文を足すとき、同じ名前のファイルと、本文の中の `\` がどう扱われるか | [content-writing.md](references/content-writing.md) | — | — |
 | 結果の見分け方 | Obsidian の CLI のコマンドが返した結果を、成功と失敗のどちらと、何で見分けるか | [result-check.md](references/result-check.md) | — | — |
 | CSSスニペットの適用 | Obsidian の見た目を CSS スニペットで変えるとき、どこに置き、どう有効にし、効いたかを何で確かめるか | [css-snippet.md](references/css-snippet.md) | — | — |
-| 拡張子の表示 | Obsidian のファイル一覧に `.md` などの拡張子を表示させたいとき、どの方法を使い、どこまで表示されるか | [file-extension-display.md](references/file-extension-display.md) | `css-snippet.md` | — |
+| 拡張子の表示 | Obsidian のファイル一覧や、開いているファイルの上の名前に、`.md` などの拡張子を表示させたいとき、どの方法を使い、どこまで表示されるか | [file-extension-display.md](references/file-extension-display.md) | `css-snippet.md` | — |
 
 # 手続きに使う道具
 
