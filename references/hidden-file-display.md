@@ -25,7 +25,7 @@
 
 「Show all file types」は、隠していないファイルにも効き、`.exe` などもすべて一覧に出る。`.env` を出すためだけに、オンにしない。この設定だけをオンにしても、`.` で始まるものは出ない。
 
-名前は、`*.json` のように拡張子でまとめて選んでもよい。ただし、一覧に出した開けない種類のファイルは、クリックすると、OS の既定のアプリに渡される。開くだけで実行される種類（Windows の `.bat`・`.cmd`・`.js` など。関連付けによっては `.py`・`.sh` も）は、選ぶものに入れない。入れるよう頼まれたら、クリックで実行されることを伝えてから入れる。
+名前は、`*.json` のように拡張子でまとめて選んでもよい。一覧に出した開けない種類のファイルは、クリックすると、OS の既定のアプリで開く。プログラムとして実行される種類（Windows では `.bat`・`.cmd`・`.ps1`・`.js`・`.py` など）は、先に「Run File」の確認が出て、選ぶまで実行されない。Obsidian が文書とみなさない、ほかの種類（`.toml`・`.html`・`.ts` など）も、別のアプリで開く確認が先に出る。クリックで実行されることを心配して、選ぶものから外さない。
 
 ### 3. 出す前に件数を数え、多すぎるフォルダは名前だけを出す
 
@@ -59,4 +59,4 @@
 
 答え方1：自作するときは、`app.vault.adapter` の `listRecursiveChild` と `reconcileFile` が、`.` で始まる名前を除いている。この2つを包み、載せてよい名前だけを `reconcileFileInternal` に通す。どれも公開されていない内部の関数なので、名前があるかを起動のときに確かめ、無ければ何もしない。
 
-答え方2：一覧に出すかは、一覧の各行の `isSupported()` で決まる。`file-explorer` の画面の `fileItems` にあるファイルの行から、そのクラスの `isSupported` を包み、選んだ名前なら `true` を返す。今の設定は、`obsidian eval code="app.vault.getConfig('showUnsupportedFiles')"` で分かる。画面では「ファイルとリンク」の設定にある。Windows で拡張子の関連付けを見るには、PowerShell で `cmd /c assoc .js` と、出た名前を渡した `cmd /c ftype JSFile` を使う。
+答え方2：一覧に出すかは、一覧の各行の `isSupported()` で決まる。`file-explorer` の画面の `fileItems` にあるファイルの行から、そのクラスの `isSupported` を包み、選んだ名前なら `true` を返す。今の設定は、`obsidian eval code="app.vault.getConfig('showUnsupportedFiles')"` で分かる。画面では「ファイルとリンク」の設定にある。
