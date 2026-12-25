@@ -1,7 +1,7 @@
 # obsidian-cli-generic-logic-skill
 
 Obsidian を、主に CLI（`obsidian` コマンド）で扱うときの、一般的な判断を持つロジックスキル。
-CLI の有効化、コマンドの起動、保管庫とファイルの指定、本文の書き込み、結果の見分け方、CSS スニペットの適用、拡張子の表示について、仕様と、動かして分かった癖とその避け方を答える。
+CLI の有効化、コマンドの起動、保管庫とファイルの指定、本文の書き込み、結果の見分け方、CSS スニペットの適用、拡張子の表示、プロパティの型について、仕様と、動かして分かった癖とその避け方を答える。
 
 ## 必要なもの
 
@@ -33,3 +33,4 @@ git clone https://github.com/takechi-labs/obsidian-cli-generic-logic-skill.git .
 - 「/obsidian-cli-generic-logic-skill 保管庫から「買い物」と書いたメモを探して」
 - 「/obsidian-cli-generic-logic-skill Git Bash で検索の結果が空になるのはなぜ？」
 - 「/obsidian-cli-generic-logic-skill ファイル一覧に .md の拡張子を出して」
+- 「/obsidian-cli-generic-logic-skill プロパティの型は、マークダウンのファイルに保存される？」
