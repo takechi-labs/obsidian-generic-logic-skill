@@ -1,8 +1,8 @@
 ---
-name: obsidian-cli-generic-logic-skill
+name: obsidian-generic-logic-skill
 description: "文脈: Obsidian。種類: 一般的な業務知識。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.4.0"
+  skill-version: "0.5.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -19,6 +19,8 @@ metadata:
 | 結果の見分け方 | Obsidian の CLI のコマンドが返した結果を、成功と失敗のどちらと、何で見分けるか | [result-check.md](references/result-check.md) | — | — |
 | CSSスニペットの適用 | Obsidian の見た目を CSS スニペットで変えるとき、どこに置き、どう有効にし、効いたかを何で確かめるか | [css-snippet.md](references/css-snippet.md) | — | — |
 | 拡張子の表示 | Obsidian のファイル一覧や、開いているファイルの上の名前に、`.md` などの拡張子を表示させたいとき、どの方法を使い、どこまで表示されるか | [file-extension-display.md](references/file-extension-display.md) | `css-snippet.md` | — |
+| 隠しファイルの表示 | `.` で始まるファイルとフォルダを、Obsidian のファイル一覧に表示させたいとき、どの方法を使い、どこまでを出すか | [hidden-file-display.md](references/hidden-file-display.md) | `plugin-setup.md` | — |
+| プラグインの導入と自作 | Obsidian にコミュニティプラグインや自作のプラグインを入れるとき、何を伝え、どこに置き、どう確かめ、起動しなくなったらどう戻すか | [plugin-setup.md](references/plugin-setup.md) | — | — |
 | プロパティの型 | Obsidian のプロパティの型（文字・リスト・日付など）を決める・変えるとき、どの型を選び、型がどこに保存され、ほかの人やほかのファイルにどう効くか | [property-type.md](references/property-type.md) | — | — |
 
 # 手続きに使う道具
