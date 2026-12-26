@@ -22,6 +22,8 @@ Obsidian にコミュニティプラグインや自作のプラグインを入�
 
 保管庫の設定フォルダ（初期値は `.obsidian`）の `plugins/<id>/` に、`manifest.json` と `main.js` を置く。フォルダの名前は、`manifest.json` の `id` と同じにする。有効にしたら、有効の一覧に出ることだけで済ませず、`community-plugins.json` に `id` が書かれたかを見る。書かれるのは数秒あとになる。書かれていなければ、次の起動で有効にならない。
 
+ストアから入れるプラグインの設定（`data.json`）は、先に置かず、入れたあとに書く。入れるときに、前からある `data.json` は `data.json.bak` に移され、効かなくなる。
+
 ### 4. 索引に項目を足すプラグインは、その記録をキャッシュに残させない
 
 Obsidian は、ファイルごとの記録を、アプリを閉じても残るキャッシュ（IndexedDB）に持つ。起動のときの照合は、プラグインより先に走り、保管庫に見つからない記録を1件消すたびに、全ファイルのリンクを調べ直す。プラグインが足した項目は、このとき必ず見つからない。数万件残ると、次の起動が何時間も終わらない。足した項目の記録は、キャッシュに書かせない。
@@ -63,7 +65,7 @@ Obsidian は、ファイルごとの記録を、アプリを閉じても残る�
 
 答え方2：アプリの実行ファイルに `--user-data-dir=<別のフォルダ>` を付けると、ふだんのアプリを開いたまま、設定の分かれた別のアプリとして開ける。そのフォルダの `obsidian.json` に、試す保管庫のパスを `{"vaults":{"<16桁の16進数>":{"path":"<パス>","ts":1,"open":true}}}` の形で書いておくと、その保管庫が開く。CLI はふだんのアプリにつながるので、別のアプリには `--remote-debugging-port=<番号>` も付けて、そこから確かめる。
 
-答え方3：`obsidian plugin:enable id=<id> filter=community`。外すときは `obsidian plugin:disable id=<id> filter=community`。`main.js` を直したあとは `obsidian plugin:reload id=<id>`。
+答え方3：ストアから入れるのは `obsidian plugin:install id=<id>`。有効にするのは `obsidian plugin:enable id=<id> filter=community`。外すときは `obsidian plugin:disable id=<id> filter=community`。`main.js` を直したあとは `obsidian plugin:reload id=<id>`。
 
 答え方4：記録は `app.metadataCache.saveFileCache(path, entry)` が書く。足した項目のパスでは、`app.metadataCache.fileCache` だけを変え、元の関数を呼ばない。1件ごとのリンクの調べ直しは `updateRelatedLinks(names)` で、名前の配列を受け取るので、まとめて1回で呼べる。どちらも公開されていない内部の関数。残っているかは、`app.metadataCache.db.getAllKeys('file')` で数えられる。
 
